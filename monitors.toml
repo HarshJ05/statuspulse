@@ -12,14 +12,14 @@ label = "VaultAI API"
 group = "APIs"
 url = "https://vaultai-five.vercel.app/api/health"
 expect_text = "\"status\":\"ok\""
-slow_ms = 6000          # serverless cold starts can take a few seconds
+slow_ms = 10000         # free-tier serverless cold starts take 7-9 s
 
 [[monitor]]
 name = "vaultai-web"
 label = "VaultAI web app"
 group = "Web apps"
 url = "https://vaultai-five.vercel.app/"
-slow_ms = 6000
+slow_ms = 10000
 
 [[monitor]]
 name = "adscout"
@@ -39,6 +39,27 @@ label = "SpreadTrader results feed"
 group = "APIs"
 url = "https://harshj05.github.io/spreadtrader/data/summary.json"
 expect_text = "\"portfolio\""
+
+[[monitor]]
+name = "queueless"
+label = "QueueLess dashboard"
+group = "Dashboards"
+url = "https://harshj05.github.io/queueless/"
+
+[[monitor]]
+name = "queueless-data"
+label = "QueueLess results feed"
+group = "APIs"
+url = "https://harshj05.github.io/queueless/data.json"
+expect_text = "\"forecast\""
+
+[[monitor]]
+name = "placementpilot"
+label = "PlacementPilot web app"
+group = "Web apps"
+url = "https://placementpilot-mocha.vercel.app/api/health"
+expect_text = "\"status\":\"ok\""
+slow_ms = 10000
 
 [[monitor]]
 name = "regimelab"
